@@ -199,7 +199,7 @@ private fun GlowRays(modifier: Modifier = Modifier) {
     val angle by transition.animateFloat(
         initialValue = 0f,
         targetValue = 360f,
-        animationSpec = infiniteRepeatable(animation = tween(14000, easing = LinearEasing)),
+        animationSpec = infiniteRepeatable<Float>(animation = tween<Float>(14000, easing = LinearEasing)),
         label = "rayAngle",
     )
     Canvas(modifier.graphicsLayer { rotationZ = angle }) {
