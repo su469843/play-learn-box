@@ -49,8 +49,6 @@ data class GrowthStoreState(
     val lastLevel: Int = 1,
 )
 
-private val Context.toolboxDataStore: DataStore<Preferences> by preferencesDataStore(name = "toolbox_settings")
-
 @Serializable
 data class AiEndpoint(
     val provider: String = Providers.DEEPSEEK,

@@ -97,11 +97,11 @@ object ToolIcons {
             stroke {
                 moveTo(12f, 21f); lineTo(12f, 10.6f)
                 moveTo(12f, 14.2f)
-                cubicTo(7.6f, 14.2f, 4.6f, 11.6f, 4.8f, 7.2f)
-                cubicTo(9.2f, 7f, 12f, 9.6f, 12f, 14.2f)
+                curveTo(7.6f, 14.2f, 4.6f, 11.6f, 4.8f, 7.2f)
+                curveTo(9.2f, 7f, 12f, 9.6f, 12f, 14.2f)
                 moveTo(12f, 11.8f)
-                cubicTo(12f, 7.8f, 14.8f, 5.2f, 19.2f, 5.2f)
-                cubicTo(19.4f, 9.6f, 16.8f, 12f, 12f, 11.8f)
+                curveTo(12f, 7.8f, 14.8f, 5.2f, 19.2f, 5.2f)
+                curveTo(19.4f, 9.6f, 16.8f, 12f, 12f, 11.8f)
             }
         }
     }
@@ -138,16 +138,16 @@ object ToolIcons {
         toolIcon("ToolSparkles") {
             fill {
                 moveTo(11.2f, 3.4f)
-                cubicTo(12f, 8.6f, 14.8f, 11.4f, 20f, 12.2f)
-                cubicTo(14.8f, 13f, 12f, 15.8f, 11.2f, 21f)
-                cubicTo(10.4f, 15.8f, 7.6f, 13f, 2.4f, 12.2f)
-                cubicTo(7.6f, 11.4f, 10.4f, 8.6f, 11.2f, 3.4f)
+                curveTo(12f, 8.6f, 14.8f, 11.4f, 20f, 12.2f)
+                curveTo(14.8f, 13f, 12f, 15.8f, 11.2f, 21f)
+                curveTo(10.4f, 15.8f, 7.6f, 13f, 2.4f, 12.2f)
+                curveTo(7.6f, 11.4f, 10.4f, 8.6f, 11.2f, 3.4f)
                 close()
                 moveTo(18.6f, 2.6f)
-                cubicTo(18.9f, 4.4f, 19.6f, 5.1f, 21.4f, 5.4f)
-                cubicTo(19.6f, 5.7f, 18.9f, 6.4f, 18.6f, 8.2f)
-                cubicTo(18.3f, 6.4f, 17.6f, 5.7f, 15.8f, 5.4f)
-                cubicTo(17.6f, 5.1f, 18.3f, 4.4f, 18.6f, 2.6f)
+                curveTo(18.9f, 4.4f, 19.6f, 5.1f, 21.4f, 5.4f)
+                curveTo(19.6f, 5.7f, 18.9f, 6.4f, 18.6f, 8.2f)
+                curveTo(18.3f, 6.4f, 17.6f, 5.7f, 15.8f, 5.4f)
+                curveTo(17.6f, 5.1f, 18.3f, 4.4f, 18.6f, 2.6f)
                 close()
             }
         }
@@ -183,12 +183,12 @@ object ToolIcons {
         toolIcon("ToolFlame") {
             fill {
                 moveTo(12.4f, 2.6f)
-                cubicTo(12.8f, 6.2f, 17f, 8.6f, 17f, 13.8f)
-                cubicTo(17f, 17.4f, 14.8f, 20.4f, 12f, 20.4f)
-                cubicTo(9.2f, 20.4f, 7f, 17.4f, 7f, 13.8f)
-                cubicTo(7f, 11.6f, 8.2f, 10f, 9.4f, 8.4f)
-                cubicTo(9.7f, 10.2f, 10.5f, 11.1f, 11.4f, 11.3f)
-                cubicTo(11.2f, 8.2f, 11.6f, 5.2f, 12.4f, 2.6f)
+                curveTo(12.8f, 6.2f, 17f, 8.6f, 17f, 13.8f)
+                curveTo(17f, 17.4f, 14.8f, 20.4f, 12f, 20.4f)
+                curveTo(9.2f, 20.4f, 7f, 17.4f, 7f, 13.8f)
+                curveTo(7f, 11.6f, 8.2f, 10f, 9.4f, 8.4f)
+                curveTo(9.7f, 10.2f, 10.5f, 11.1f, 11.4f, 11.3f)
+                curveTo(11.2f, 8.2f, 11.6f, 5.2f, 12.4f, 2.6f)
                 close()
             }
         }
@@ -219,12 +219,12 @@ object ToolIcons {
         toolIcon("ToolBook") {
             stroke {
                 moveTo(12f, 6.8f)
-                cubicTo(10.2f, 5.2f, 7.4f, 4.4f, 4.4f, 4.6f)
+                curveTo(10.2f, 5.2f, 7.4f, 4.4f, 4.4f, 4.6f)
                 lineTo(4.4f, 18.2f)
-                cubicTo(7.4f, 18f, 10.2f, 18.8f, 12f, 20.4f)
-                cubicTo(13.8f, 18.8f, 16.6f, 18f, 19.6f, 18.2f)
+                curveTo(7.4f, 18f, 10.2f, 18.8f, 12f, 20.4f)
+                curveTo(13.8f, 18.8f, 16.6f, 18f, 19.6f, 18.2f)
                 lineTo(19.6f, 4.6f)
-                cubicTo(16.6f, 4.4f, 13.8f, 5.2f, 12f, 6.8f); close()
+                curveTo(16.6f, 4.4f, 13.8f, 5.2f, 12f, 6.8f); close()
                 moveTo(12f, 6.8f); lineTo(12f, 20.4f)
             }
         }
@@ -273,12 +273,12 @@ object ToolIcons {
         toolIcon("ToolMoon") {
             fill {
                 moveTo(20.4f, 14.4f)
-                cubicTo(19.2f, 15f, 17.8f, 15.4f, 16.3f, 15.4f)
-                cubicTo(12.2f, 15.4f, 8.9f, 12.1f, 8.9f, 8f)
-                cubicTo(8.9f, 6.5f, 9.3f, 5.1f, 10f, 3.9f)
-                cubicTo(6.2f, 5.2f, 3.5f, 8.9f, 3.5f, 13.2f)
-                cubicTo(3.5f, 17.4f, 6.8f, 20.6f, 11f, 20.6f)
-                cubicTo(15.2f, 20.6f, 18.7f, 18f, 20.4f, 14.4f)
+                curveTo(19.2f, 15f, 17.8f, 15.4f, 16.3f, 15.4f)
+                curveTo(12.2f, 15.4f, 8.9f, 12.1f, 8.9f, 8f)
+                curveTo(8.9f, 6.5f, 9.3f, 5.1f, 10f, 3.9f)
+                curveTo(6.2f, 5.2f, 3.5f, 8.9f, 3.5f, 13.2f)
+                curveTo(3.5f, 17.4f, 6.8f, 20.6f, 11f, 20.6f)
+                curveTo(15.2f, 20.6f, 18.7f, 18f, 20.4f, 14.4f)
                 close()
             }
         }
@@ -335,8 +335,8 @@ object ToolIcons {
         toolIcon("ToolLeaf") {
             stroke {
                 moveTo(5f, 19f)
-                cubicTo(4.6f, 12.8f, 8.4f, 6.4f, 19.4f, 4.6f)
-                cubicTo(19.8f, 14.8f, 14.6f, 19.4f, 5f, 19f); close()
+                curveTo(4.6f, 12.8f, 8.4f, 6.4f, 19.4f, 4.6f)
+                curveTo(19.8f, 14.8f, 14.6f, 19.4f, 5f, 19f); close()
                 moveTo(5f, 19f); lineTo(14f, 10f)
             }
         }
@@ -358,14 +358,14 @@ object ToolIcons {
         toolIcon("ToolPalette") {
             stroke(1.6f) {
                 moveTo(12f, 3.2f)
-                cubicTo(7.2f, 3.2f, 3.2f, 7f, 3.2f, 11.8f)
-                cubicTo(3.2f, 16.8f, 7.2f, 20.8f, 12f, 20.8f)
-                cubicTo(13.4f, 20.8f, 14.2f, 19.9f, 14.2f, 18.8f)
-                cubicTo(14.2f, 18.2f, 14f, 17.7f, 13.7f, 17.3f)
-                cubicTo(13.3f, 16.8f, 13.6f, 16f, 14.4f, 16f)
+                curveTo(7.2f, 3.2f, 3.2f, 7f, 3.2f, 11.8f)
+                curveTo(3.2f, 16.8f, 7.2f, 20.8f, 12f, 20.8f)
+                curveTo(13.4f, 20.8f, 14.2f, 19.9f, 14.2f, 18.8f)
+                curveTo(14.2f, 18.2f, 14f, 17.7f, 13.7f, 17.3f)
+                curveTo(13.3f, 16.8f, 13.6f, 16f, 14.4f, 16f)
                 lineTo(16.4f, 16f)
-                cubicTo(18.8f, 16f, 20.8f, 14f, 20.8f, 11.6f)
-                cubicTo(20.8f, 6.8f, 16.8f, 3.2f, 12f, 3.2f); close()
+                curveTo(18.8f, 16f, 20.8f, 14f, 20.8f, 11.6f)
+                curveTo(20.8f, 6.8f, 16.8f, 3.2f, 12f, 3.2f); close()
             }
             fill {
                 circle(7.8f, 11.6f, 1.15f)
@@ -436,12 +436,12 @@ object ToolIcons {
         toolIcon("ToolRefresh") {
             stroke {
                 moveTo(4.4f, 12f)
-                cubicTo(4.4f, 7.8f, 7.8f, 4.4f, 12f, 4.4f)
-                cubicTo(14.6f, 4.4f, 16.9f, 5.7f, 18.3f, 7.7f)
+                curveTo(4.4f, 7.8f, 7.8f, 4.4f, 12f, 4.4f)
+                curveTo(14.6f, 4.4f, 16.9f, 5.7f, 18.3f, 7.7f)
                 moveTo(18.9f, 3.8f); lineTo(18.9f, 8.2f); lineTo(14.5f, 8.2f)
                 moveTo(19.6f, 12f)
-                cubicTo(19.6f, 16.2f, 16.2f, 19.6f, 12f, 19.6f)
-                cubicTo(9.4f, 19.6f, 7.1f, 18.3f, 5.7f, 16.3f)
+                curveTo(19.6f, 16.2f, 16.2f, 19.6f, 12f, 19.6f)
+                curveTo(9.4f, 19.6f, 7.1f, 18.3f, 5.7f, 16.3f)
                 moveTo(5.1f, 20.2f); lineTo(5.1f, 15.8f); lineTo(9.5f, 15.8f)
             }
         }
