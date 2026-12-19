@@ -55,6 +55,7 @@ import xyz.doaluan.ui.components.SubjectTag
 import xyz.doaluan.ui.components.ToolCard
 import xyz.doaluan.ui.components.ToolScreen
 import xyz.doaluan.ui.components.ToolTopBar
+import xyz.doaluan.ui.icons.ToolIcons
 import xyz.doaluan.ui.theme.ToolTheme
 
 data class BanksUiState(
@@ -98,10 +99,10 @@ fun BanksScreen(
             title = "词库",
             actions = {
                 IconButton(onClick = { onCreateBook(0L, BookKinds.WORD_BANK) }) {
-                    Icon(Icons.Rounded.Add, contentDescription = "新建词库", tint = c.textPrimary)
+                    Icon(ToolIcons.Plus, contentDescription = "新建词库", tint = c.textPrimary)
                 }
                 IconButton(onClick = onPhotoImport) {
-                    Icon(Icons.Rounded.PhotoCamera, contentDescription = "拍照建词库", tint = c.textPrimary)
+                    Icon(ToolIcons.Camera, contentDescription = "拍照建词库", tint = c.textPrimary)
                 }
             },
         )
@@ -115,14 +116,14 @@ fun BanksScreen(
                 QuickActionCard(
                     title = "拍照建词库",
                     subtitle = "拍张照片，AI 自动整理",
-                    icon = Icons.Rounded.PhotoCamera,
+                    icon = ToolIcons.Camera,
                     modifier = Modifier.weight(1f),
                     onClick = onPhotoImport,
                 )
                 QuickActionCard(
                     title = "新建词库",
                     subtitle = "手动添加词条",
-                    icon = Icons.Rounded.Add,
+                    icon = ToolIcons.Plus,
                     modifier = Modifier.weight(1f),
                     onClick = { onCreateBook(0L, BookKinds.WORD_BANK) },
                 )
@@ -131,7 +132,7 @@ fun BanksScreen(
             SectionLabel("我的词库（${state.wordBanks.size}）")
             if (state.loaded && state.wordBanks.isEmpty()) {
                 EmptyState(
-                    icon = Icons.AutoMirrored.Rounded.MenuBook,
+                    icon = ToolIcons.Library,
                     title = "还没有词库",
                     subtitle = "拍一张单词表、词语表或算式表的照片，让 AI 帮你整理成词库。",
                     actionText = "拍照建词库",
@@ -228,7 +229,7 @@ private fun BankCard(bank: BookWithCount, isMistake: Boolean = false, onClick: (
                     }
                 }
             }
-            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = c.textTertiary)
+            Icon(ToolIcons.ChevronRight, contentDescription = null, tint = c.textTertiary, modifier = Modifier.size(18.dp))
         }
     }
 }

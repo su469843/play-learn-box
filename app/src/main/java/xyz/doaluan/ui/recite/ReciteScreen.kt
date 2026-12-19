@@ -70,6 +70,7 @@ import xyz.doaluan.ui.components.TagTone
 import xyz.doaluan.ui.components.ToolCard
 import xyz.doaluan.ui.components.ToolScreen
 import xyz.doaluan.ui.components.ToolTopBar
+import xyz.doaluan.ui.icons.ToolIcons
 import xyz.doaluan.ui.theme.ToolTheme
 import xyz.doaluan.util.DateUtils
 
@@ -222,7 +223,7 @@ fun ReciteScreen(onExit: () -> Unit) {
             }
             state.blank -> Column(Modifier.fillMaxSize()) {
                 EmptyState(
-                    icon = Icons.Rounded.CheckCircle,
+                    icon = ToolIcons.CheckCircle,
                     title = "今天没有要背的词",
                     subtitle = if (state.bankId > 0) "新词和到期的复习都清空啦。想再巩固可以重新过一遍全部词条。" else "所有到期的复习都完成了，明天再来看看。",
                 )
@@ -237,7 +238,7 @@ fun ReciteScreen(onExit: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Spacer(Modifier.height(40.dp))
-                Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = c.accent, modifier = Modifier.size(56.dp))
+                Icon(ToolIcons.CheckCircle, contentDescription = null, tint = c.accent, modifier = Modifier.size(56.dp))
                 Spacer(Modifier.height(14.dp))
                 Text("本轮完成", style = MaterialTheme.typography.headlineSmall, color = c.textPrimary)
                 Spacer(Modifier.height(6.dp))
@@ -325,7 +326,7 @@ private fun FlashCard(card: ReciteCard, flipped: Boolean, speaking: Boolean, onS
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.AutoMirrored.Rounded.VolumeUp,
+                    ToolIcons.Wave,
                     contentDescription = "朗读",
                     tint = if (speaking) c.onAccentContainer else c.textPrimary,
                 )

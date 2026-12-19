@@ -81,6 +81,7 @@ import xyz.doaluan.ui.components.Tag
 import xyz.doaluan.ui.components.ToolCard
 import xyz.doaluan.ui.components.ToolScreen
 import xyz.doaluan.ui.components.ToolTextField
+import xyz.doaluan.ui.icons.ToolIcons
 import xyz.doaluan.ui.theme.ToolTheme
 import xyz.doaluan.util.DateUtils
 import xyz.doaluan.util.TextUtils
@@ -485,7 +486,7 @@ private fun QuizQuestionContent(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Icon(
-                                Icons.AutoMirrored.Rounded.VolumeUp,
+                                ToolIcons.Wave,
                                 contentDescription = null,
                                 tint = if (speaking) c.onAccentContainer else c.textPrimary,
                                 modifier = Modifier.size(18.dp),

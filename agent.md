@@ -97,3 +97,13 @@
 - **CI 发布**：`.github/workflows/release.yml` 在 push 到 `main/master`（或手动触发）时运行：下载原生库 → 单元测试 → `assembleRelease`（Release 包使用 debug 签名以便直接安装）→ 读取 `app/build.gradle.kts` 的 `versionName` → 从 `CHANGELOG.md` 提取 `## [版本号]` 段落作为 Release 说明 → 发布 Release 并上传 `daoluan-toolbox-v版本.apk`。
 - **发版约定**：每次发版要同步改 `app/build.gradle.kts` 的 `versionCode` / `versionName` 与 `CHANGELOG.md` 对应版本段落，否则工作流会因找不到 changelog 段落而失败。
 - **本地语音模型**：SenseVoiceSmall int8 模型在 App 内「设置 → 语音识别 → 本地 SenseVoice」下载（默认 hf-mirror 镜像），不打进 APK / 备份包。
+
+## 六、1.1.0 迭代需求（用户确认）
+
+1. **增加放松 / 有趣 / 有成就感的小功能**：成长等级与经验、成就徽章、解锁庆祝动画、番茄钟完成彩带、放松小站（舒缓呼吸 4-4-6、解压捏泡泡、今日小纸条）。
+2. **图标自己画**：使用自绘 ImageVector 线性图标（`ui/icons/ToolIcons.kt`），不使用 emoji；成就徽章、等级圆章、彩带均为 Canvas 自绘。
+3. **两套风格 + 白天黑夜**：保留 OpenAI 极简（ChatGPT 风）作为默认；新增 DeepSeek 深蓝风格，沿用同一套布局与组件，仅替换为蓝白配色与大圆角（不使用 `design/svg-kit` 素材库，该库仅保留在仓库中备用）。两套风格各含白天 / 黑夜 / 跟随系统，在设置中实时切换。
+4. **AI 配置简化并支持自动获取模型**：合并文本 / 视觉 / 语音配置到一个页面；选择供应商填 Key 后「自动获取模型」（GET {Base URL}/models）并挑选模型；内置百炼 Token Plan 预设（`https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1`，Key 以 `sk-sp-` 开头）、DeepSeek、Kimi、硅基流动等预设。
+   - DeepSeek 官方能力（2026-12 核实）：`deepseek-flash`（V4.1-Flash）原生支持图像理解（视觉）；语音识别 `POST /v1/tools/asr`（multipart `file`，16 位 PCM WAV，≤120 秒，自动识别语种，返回 `text`）；语音合成 `POST /v1/tools/tts`（JSON `{text, voice_id, format:"wav"}`，音色 `stella` 海星 / `tide` 暗潮，返回 audio/wav）；与对话共用同一把 API Key。App 已新增「云端 DeepSeek 格式」的识别 / 朗读引擎。
+5. **界面风格**：ChatGPT 风格保持原样不变；DeepSeek 主题按 ChatGPT 风格的布局来做，只换成 DeepSeek 的蓝白配色与图标配色思路，不做额外布局改造。
+6. 记录：1.1.0 版本（versionCode 2），CHANGELOG 同步更新。

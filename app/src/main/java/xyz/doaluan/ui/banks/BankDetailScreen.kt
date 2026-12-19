@@ -72,6 +72,7 @@ import xyz.doaluan.ui.components.ToolDialog
 import xyz.doaluan.ui.components.ToolScreen
 import xyz.doaluan.ui.components.ToolTextField
 import xyz.doaluan.ui.components.ToolTopBar
+import xyz.doaluan.ui.icons.ToolIcons
 import xyz.doaluan.ui.theme.ToolTheme
 import xyz.doaluan.util.Ebbinghaus
 
@@ -222,12 +223,12 @@ fun BankDetailScreen(
                         text = "开始听写",
                         onClick = { onDictation(vm.bankId) },
                         modifier = Modifier.fillMaxWidth(),
-                        icon = Icons.AutoMirrored.Rounded.VolumeUp,
+                        icon = ToolIcons.Wave,
                     )
                     Spacer(Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        SecondaryButton("背单词", onClick = { onRecite(vm.bankId) }, modifier = Modifier.weight(1f), icon = Icons.Rounded.Style)
-                        SecondaryButton("AI 检验", onClick = { onQuiz(vm.bankId) }, modifier = Modifier.weight(1f), icon = Icons.Rounded.Quiz)
+                        SecondaryButton("背单词", onClick = { onRecite(vm.bankId) }, modifier = Modifier.weight(1f), icon = ToolIcons.Book)
+                        SecondaryButton("AI 检验", onClick = { onQuiz(vm.bankId) }, modifier = Modifier.weight(1f), icon = ToolIcons.Quiz)
                     }
                     if (book.note.isNotBlank()) {
                         Spacer(Modifier.height(10.dp))
@@ -258,7 +259,7 @@ fun BankDetailScreen(
                                     text = "拍照导入",
                                     onClick = { onPhotoImport(book.subject, vm.bankId) },
                                     modifier = Modifier.weight(1f),
-                                    icon = Icons.Rounded.PhotoCamera,
+                                    icon = ToolIcons.Camera,
                                 )
                                 SecondaryButton(
                                     text = "手动添加",

@@ -59,6 +59,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.foundation.text.KeyboardOptions as AndroidKeyboardOptions
 import xyz.doaluan.data.model.Subjects
 import xyz.doaluan.ui.theme.ToolTheme
+import xyz.doaluan.ui.theme.isDeepSeek
 
 @Composable
 fun ToolTopBar(
@@ -114,16 +115,18 @@ fun ToolCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     padding: Dp = 16.dp,
-    shape: RoundedCornerShape = RoundedCornerShape(16.dp),
+    shape: RoundedCornerShape? = null,
     background: Color = ToolTheme.colors.card,
     borderColor: Color = ToolTheme.colors.border,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val c = ToolTheme.colors
+    val cardShape = shape ?: RoundedCornerShape(if (c.isDeepSeek) 20.dp else 16.dp)
     val base = modifier
         .fillMaxWidth()
-        .clip(shape)
+        .clip(cardShape)
         .background(background)
-        .border(1.dp, borderColor, shape)
+        .border(1.dp, borderColor, cardShape)
     val clickModifier = if (onClick != null) base.clickable(onClick = onClick) else base
     Column(clickModifier.padding(padding), content = content)
 }
@@ -142,7 +145,7 @@ fun PrimaryButton(
         onClick = onClick,
         enabled = enabled && !loading,
         modifier = modifier.height(50.dp),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(if (c.isDeepSeek) 16.dp else 14.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = c.primaryBtn,
             contentColor = c.onPrimaryBtn,
@@ -175,7 +178,7 @@ fun SecondaryButton(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.height(50.dp),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(if (c.isDeepSeek) 16.dp else 14.dp),
         border = BorderStroke(1.dp, c.border),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = c.card,
@@ -249,12 +252,26 @@ fun SubjectTag(subject: String, modifier: Modifier = Modifier) {
 
 @Composable
 fun SectionLabel(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text,
+    val c = ToolTheme.colors
+    Row(
         modifier = modifier.padding(horizontal = 4.dp, vertical = 6.dp),
-        style = MaterialTheme.typography.labelMedium,
-        color = ToolTheme.colors.textTertiary,
-    )
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (c.isDeepSeek) {
+            Box(
+                Modifier
+                    .size(5.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(c.accent)
+            )
+            Spacer(Modifier.width(6.dp))
+        }
+        Text(
+            text,
+            style = MaterialTheme.typography.labelMedium,
+            color = if (c.isDeepSeek) c.textSecondary else c.textTertiary,
+        )
+    }
 }
 
 @Composable
@@ -378,7 +395,7 @@ fun ToolTextField(
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
         isError = isError,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(if (c.isDeepSeek) 16.dp else 14.dp),
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = c.accent,
             unfocusedBorderColor = c.border,
@@ -401,13 +418,14 @@ fun ToolTextField(
 @Composable
 fun ToolDialog(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     val c = ToolTheme.colors
+    val radius = if (c.isDeepSeek) 24.dp else 20.dp
     Dialog(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
+                .clip(RoundedCornerShape(radius))
                 .background(c.card)
-                .border(1.dp, c.border, RoundedCornerShape(20.dp))
+                .border(1.dp, c.border, RoundedCornerShape(radius))
                 .padding(20.dp),
             content = content,
         )

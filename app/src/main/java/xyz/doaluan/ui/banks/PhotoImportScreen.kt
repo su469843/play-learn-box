@@ -77,6 +77,7 @@ import xyz.doaluan.ui.components.ToolDialog
 import xyz.doaluan.ui.components.ToolScreen
 import xyz.doaluan.ui.components.ToolTextField
 import xyz.doaluan.ui.components.ToolTopBar
+import xyz.doaluan.ui.icons.ToolIcons
 import xyz.doaluan.ui.theme.ToolTheme
 import xyz.doaluan.util.ImageUtils
 import java.io.File
@@ -271,7 +272,7 @@ fun PhotoImportScreen(onBack: () -> Unit, onSaved: (Long, Boolean) -> Unit) {
                     Spacer(Modifier.height(10.dp))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    SecondaryButton("拍照", onClick = { launchCamera() }, modifier = Modifier.weight(1f), icon = Icons.Rounded.PhotoCamera)
+                    SecondaryButton("拍照", onClick = { launchCamera() }, modifier = Modifier.weight(1f), icon = ToolIcons.Camera)
                     SecondaryButton(
                         "从相册选",
                         onClick = {
@@ -303,7 +304,7 @@ fun PhotoImportScreen(onBack: () -> Unit, onSaved: (Long, Boolean) -> Unit) {
                 enabled = state.previewBytes != null,
                 loading = state.recognizing,
                 modifier = Modifier.fillMaxWidth(),
-                icon = Icons.Rounded.AutoAwesome,
+                icon = ToolIcons.Sparkles,
             )
             if (state.items.isNotEmpty()) {
                 Spacer(Modifier.height(16.dp))

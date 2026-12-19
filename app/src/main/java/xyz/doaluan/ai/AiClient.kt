@@ -155,6 +155,32 @@ class AiClient(
         }.trim()
     }
 
+    /** 拉取 OpenAI 兼容接口的模型列表：GET {base}/models（部分服务 /v1/models 不存在时回退到 /models）。 */
+    suspend fun listModels(baseUrl: String, apiKey: String): List<String> {
+        if (baseUrl.isBlank()) throw AiException("先填写接口地址 Base URL")
+        val base = baseUrl.trim().trimEnd('/')
+        fun requestFor(root: String): Request = Request.Builder()
+            .url("$root/models")
+            .header("Content-Type", "application/json")
+            .apply { if (apiKey.isNotBlank()) header("Authorization", "Bearer ${apiKey.trim()}") }
+            .get()
+            .build()
+        var res = call(requestFor(base))
+        if (res.code == 404 && base.endsWith("/v1")) {
+            res = call(requestFor(base.removeSuffix("/v1")))
+        }
+        if (res.code !in 200..299) throw AiException(errorMessage(res.code, res.body))
+        val root = runCatching { AiJson.json.parseToJsonElement(res.body).jsonObject }
+            .getOrElse { throw AiException("模型列表返回内容无法解析") }
+        val data = (root["data"] as? JsonArray) ?: (root["models"] as? JsonArray)
+        val ids = data?.mapNotNull { el ->
+            val obj = el as? JsonObject ?: return@mapNotNull null
+            (obj["id"] as? JsonPrimitive)?.contentOrNull ?: (obj["name"] as? JsonPrimitive)?.contentOrNull
+        }.orEmpty().filter { it.isNotBlank() }.distinct().sorted()
+        if (ids.isEmpty()) throw AiException("没有获取到可用模型，请检查接口地址与 Key，或直接手动填写模型名称")
+        return ids
+    }
+
     suspend fun chat(
         endpoint: AiEndpoint,
         capability: String,
@@ -273,7 +299,66 @@ class AiClient(
         return TextUtils.cleanAsrText(parseChatContent(root))
     }
 
+    /** DeepSeek 官方语音识别：POST {base}/v1/tools/asr，multipart 字段 file（16 位 PCM WAV，≤120 秒，自动识别语种）。 */
+    suspend fun transcribeDeepSeek(baseUrl: String, apiKey: String, wav: ByteArray): String {
+        if (baseUrl.isBlank()) throw AiException("请先配置语音识别的接口地址")
+        if (apiKey.isBlank()) throw AiException("请先配置语音识别的 API Key")
+        val multipart = MultipartBody.Builder()
+            .setType(MultipartBody.FORM)
+            .addFormDataPart("file", "audio.wav", wav.toRequestBody("audio/wav".toMediaType()))
+            .build()
+        val request = Request.Builder()
+            .url(deepSeekToolsUrl(baseUrl, "asr"))
+            .header("Authorization", "Bearer ${apiKey.trim()}")
+            .post(multipart)
+            .build()
+        val res = call(request)
+        if (res.code !in 200..299) throw AiException(errorMessage(res.code, res.body))
+        val text = runCatching {
+            AiJson.json.parseToJsonElement(res.body).jsonObject["text"]?.jsonPrimitive?.contentOrNull
+        }.getOrNull() ?: res.body.trim()
+        return TextUtils.cleanAsrText(text)
+    }
+
+    private fun deepSeekToolsUrl(baseUrl: String, tool: String): String {
+        val base = baseUrl.trim().trimEnd('/')
+        return when {
+            base.endsWith("/v1") -> "$base/tools/$tool"
+            base.endsWith("/v1/tools") -> "$base/$tool"
+            base.contains("/v1/") -> base.substringBefore("/v1/") + "/v1/tools/$tool"
+            else -> "$base/v1/tools/$tool"
+        }
+    }
+
     // ---------- 语音朗读 TTS ----------
+
+    /** DeepSeek 官方语音合成：POST {base}/v1/tools/tts，返回 WAV 音频字节。音色：stella 海星（女声）/ tide 暗潮（男声）。 */
+    suspend fun speechDeepSeek(baseUrl: String, apiKey: String, voice: String, text: String): ByteArray {
+        if (baseUrl.isBlank()) throw AiException("请先配置语音朗读的接口地址")
+        if (apiKey.isBlank()) throw AiException("请先配置语音朗读的 API Key")
+        val voiceId = when (voice.trim().lowercase()) {
+            "", "海星", "stella" -> "stella"
+            "暗潮", "tide" -> "tide"
+            else -> voice.trim()
+        }
+        val body = buildJsonObject {
+            put("text", text)
+            put("voice_id", voiceId)
+            put("format", "wav")
+            put("filter_markdown", true)
+        }
+        val request = Request.Builder()
+            .url(deepSeekToolsUrl(baseUrl, "tts"))
+            .header("Authorization", "Bearer ${apiKey.trim()}")
+            .header("Content-Type", "application/json")
+            .post(body.toString().toRequestBody("application/json; charset=utf-8".toMediaType()))
+            .build()
+        val res = call(request)
+        if (res.code !in 200..299) throw AiException(errorMessage(res.code, res.body))
+        val bytes = res.bytes ?: res.body.toByteArray()
+        if (bytes.isEmpty()) throw AiException("语音合成返回了空音频")
+        return bytes
+    }
 
     /** OpenAI 格式：POST /audio/speech 返回 mp3 字节。 */
     suspend fun speechOpenAi(baseUrl: String, apiKey: String, model: String, voice: String, text: String): ByteArray {
@@ -302,12 +387,13 @@ class AiClient(
         if (baseUrl.isBlank()) throw AiException("请先配置语音朗读的接口地址")
         if (apiKey.isBlank()) throw AiException("请先配置语音朗读的 API Key")
         val base = baseUrl.trim().trimEnd('/')
-        val url = if (base.endsWith("/api/v1")) {
-            "$base/services/aigc/multimodal-generation/generation"
-        } else if (base.contains("/api/v1/")) {
-            "${base.substringBefore("/api/v1/")}/api/v1/services/aigc/multimodal-generation/generation"
-        } else {
-            "$base/api/v1/services/aigc/multimodal-generation/generation"
+        val url = when {
+            base.endsWith("/api/v1") -> "$base/services/aigc/multimodal-generation/generation"
+            base.contains("/compatible-mode/v1") ->
+                base.substringBefore("/compatible-mode/v1") + "/api/v1/services/aigc/multimodal-generation/generation"
+            base.contains("/api/v1/") ->
+                base.substringBefore("/api/v1/") + "/api/v1/services/aigc/multimodal-generation/generation"
+            else -> "$base/api/v1/services/aigc/multimodal-generation/generation"
         }
         val body = buildJsonObject {
             put("model", model.ifBlank { "qwen-tts" })

@@ -70,6 +70,21 @@ object DateUtils {
         return streak
     }
 
+    /** 历史最长连续打卡天数。 */
+    fun bestStreak(dates: Set<String>): Int {
+        if (dates.isEmpty()) return 0
+        val sorted = dates.mapNotNull { runCatching { dateOf(it) }.getOrNull() }.distinct().sorted()
+        var best = 0
+        var current = 0
+        var prev: LocalDate? = null
+        for (d in sorted) {
+            current = if (prev != null && d == prev.plusDays(1)) current + 1 else 1
+            if (current > best) best = current
+            prev = d
+        }
+        return best
+    }
+
     fun dueLabel(dueAt: Long, now: Long = System.currentTimeMillis()): String {
         val diff = dueAt - now
         if (diff <= 0) return "现在到期"

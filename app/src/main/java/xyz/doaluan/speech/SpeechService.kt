@@ -23,6 +23,7 @@ class SpeechService(
                 localAsr.recognize(wav.samples, languageOverride ?: cfg.localLanguage)
             }
             AsrEngines.OPENAI -> aiClient.transcribeOpenAi(cfg.baseUrl, cfg.apiKey, cfg.model, wav.wav, languageOverride)
+            AsrEngines.DEEPSEEK -> aiClient.transcribeDeepSeek(cfg.baseUrl, cfg.apiKey, wav.wav)
             else -> aiClient.transcribeBailian(cfg.baseUrl, cfg.apiKey, cfg.model, wav.wav, languageOverride)
         }
     }

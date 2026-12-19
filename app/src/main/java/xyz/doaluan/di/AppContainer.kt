@@ -15,6 +15,7 @@ import xyz.doaluan.data.repo.DisciplineRepository
 import xyz.doaluan.data.repo.QuizRepository
 import xyz.doaluan.data.repo.StudyRepository
 import xyz.doaluan.data.repo.UsageRepository
+import xyz.doaluan.growth.GrowthRepository
 import xyz.doaluan.handwriting.HandwritingJudge
 import xyz.doaluan.pomodoro.PomodoroController
 import xyz.doaluan.speech.LocalAsr
@@ -46,6 +47,7 @@ class AppContainer(context: Context) {
 
     val pomodoroController = PomodoroController(disciplineRepository, appScope)
     val backupManager = BackupManager(database, settingsStore)
+    val growthRepository = GrowthRepository(database, settingsStore, appScope)
 
     init {
         appScope.launch {

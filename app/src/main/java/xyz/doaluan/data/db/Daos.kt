@@ -176,6 +176,9 @@ interface QuizDao {
     @Query("SELECT * FROM quiz_sessions ORDER BY startedAt DESC LIMIT 10")
     fun observeRecentSessions(): Flow<List<QuizSessionEntity>>
 
+    @Query("SELECT * FROM quiz_sessions ORDER BY startedAt DESC")
+    fun observeAllSessions(): Flow<List<QuizSessionEntity>>
+
     @Insert
     suspend fun insertQuestions(questions: List<QuizQuestionEntity>): List<Long>
 

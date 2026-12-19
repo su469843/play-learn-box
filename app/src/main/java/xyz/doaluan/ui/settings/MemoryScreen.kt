@@ -54,6 +54,7 @@ import xyz.doaluan.ui.components.TagTone
 import xyz.doaluan.ui.components.ToolCard
 import xyz.doaluan.ui.components.ToolScreen
 import xyz.doaluan.ui.components.ToolTopBar
+import xyz.doaluan.ui.icons.ToolIcons
 import xyz.doaluan.ui.theme.ToolTheme
 import xyz.doaluan.util.DateUtils
 
@@ -103,7 +104,7 @@ fun MemoryScreen(onBack: () -> Unit, onOpen: (Long) -> Unit) {
             LoadingState("加载中…", Modifier.padding(20.dp))
         } else if (state.list.isEmpty()) {
             EmptyState(
-                icon = Icons.Rounded.Psychology,
+                icon = ToolIcons.Note,
                 title = "还没有记忆",
                 subtitle = "完成一次 AI 检验后，AI 生成的分析报告会自动保存到这里，并在下一次出题时作为参考。",
             )

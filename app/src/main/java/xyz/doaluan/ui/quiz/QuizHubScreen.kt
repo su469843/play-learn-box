@@ -56,6 +56,7 @@ import xyz.doaluan.ui.components.TagTone
 import xyz.doaluan.ui.components.ToolCard
 import xyz.doaluan.ui.components.ToolScreen
 import xyz.doaluan.ui.components.ToolTopBar
+import xyz.doaluan.ui.icons.ToolIcons
 import xyz.doaluan.ui.theme.ToolTheme
 import xyz.doaluan.util.DateUtils
 
@@ -227,7 +228,7 @@ fun QuizHubScreen(
                     loading = state.generating,
                     enabled = state.selectedBankId != null && state.templates.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth(),
-                    icon = Icons.Rounded.AutoAwesome,
+                    icon = ToolIcons.Sparkles,
                 )
                 Spacer(Modifier.height(10.dp))
                 NoticeBanner("出题时会带上「全局记忆」里的历史分析报告，越用越懂你的薄弱点。答完后 AI 会生成详细分析报告。")

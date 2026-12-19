@@ -130,6 +130,13 @@ class TtsManager(
                     _notices.tryEmit("云端朗读失败，已改用系统朗读：${e.message}")
                     speakSystem(clean, lang, onDone)
                 }
+                TtsEngines.DEEPSEEK -> try {
+                    val bytes = aiClient.speechDeepSeek(cfg.baseUrl, cfg.apiKey, cfg.voice, clean)
+                    playCloud(bytes, "wav", lang, clean, onDone)
+                } catch (e: Exception) {
+                    _notices.tryEmit("DeepSeek 朗读失败，已改用系统朗读：${e.message}")
+                    speakSystem(clean, lang, onDone)
+                }
                 else -> speakSystem(clean, lang, onDone)
             }
         }

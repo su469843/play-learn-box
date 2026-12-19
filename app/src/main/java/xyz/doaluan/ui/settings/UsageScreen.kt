@@ -44,6 +44,7 @@ import xyz.doaluan.ui.components.StatBlock
 import xyz.doaluan.ui.components.ToolCard
 import xyz.doaluan.ui.components.ToolScreen
 import xyz.doaluan.ui.components.ToolTopBar
+import xyz.doaluan.ui.icons.ToolIcons
 import xyz.doaluan.ui.theme.ToolTheme
 import xyz.doaluan.util.DateUtils
 import java.util.Locale
@@ -105,7 +106,7 @@ fun UsageScreen(onBack: () -> Unit) {
         ToolTopBar(title = "Token 用量", onBack = onBack)
         if (state.usage.isEmpty()) {
             EmptyState(
-                icon = Icons.Rounded.DataUsage,
+                icon = ToolIcons.Chart,
                 title = "还没有用量记录",
                 subtitle = "配置好 AI 模型并开始出题、识别、分析后，这里会统计消耗的 token。",
             )

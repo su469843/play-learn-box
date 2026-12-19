@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" fill="none">
+  <ellipse cx="160" cy="108" rx="118" ry="74" fill="#EEF2FF"/>
+  <ellipse cx="240" cy="148" rx="46" ry="22" fill="#E0E8FF"/>
+  <circle cx="70" cy="52" r="15" fill="#DCE6FF"/>
+  <circle cx="272" cy="62" r="7" fill="#2CC5A8" fill-opacity=".55"/>
+  <circle cx="48" cy="130" r="5" fill="#4D6BFE" fill-opacity=".35"/>
+  <g transform="rotate(-8 164 110)">
+    <rect x="110" y="56" width="112" height="112" rx="24" fill="#C9D6FF"/>
+  </g>
+  <rect x="102" y="48" width="112" height="112" rx="24" fill="#FFFFFF" stroke="#4D6BFE" stroke-width="3"/>
+  <path d="M126 48v112" stroke="#DCE4FF" stroke-width="3" stroke-linecap="round"/>
+  <rect x="140" y="76" width="52" height="11" rx="5.5" fill="#4D6BFE"/>
+  <rect x="140" y="98" width="36" height="8" rx="4" fill="#C9D6FF"/>
+  <rect x="140" y="116" width="46" height="8" rx="4" fill="#E1E8FF"/>
+  <rect x="140" y="134" width="28" height="8" rx="4" fill="#E1E8FF"/>
+  <path d="M244 62c1.6 8 5.6 12 13.6 13.6-8 1.6-12 5.6-13.6 13.6-1.6-8-5.6-12-13.6-13.6 8-1.6 12-5.6 13.6-13.6Z" fill="#4D6BFE"/>
+  <path d="M74 90c1 5 3.4 7.4 8.4 8.4-5 1-7.4 3.4-8.4 8.4-1-5-3.4-7.4-8.4-8.4 5-1 7.4-3.4 8.4-8.4Z" fill="#2CC5A8"/>
+</svg>

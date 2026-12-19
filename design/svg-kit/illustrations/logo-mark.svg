@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="logo-g" x1="8" y1="6" x2="88" y2="92" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6E86FF"/><stop offset="1" stop-color="#3D5BF0"/>
+    </linearGradient>
+    <radialGradient id="logo-hl" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(30 22) rotate(46) scale(52)">
+      <stop stop-color="#FFFFFF" stop-opacity=".34"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="6" y="6" width="84" height="84" rx="26" fill="url(#logo-g)"/>
+  <rect x="6" y="6" width="84" height="84" rx="26" fill="url(#logo-hl)"/>
+  <path d="M44 18c3.2 18 12 26.8 30 30-18 3.2-26.8 12-30 30-3.2-18-12-26.8-30-30 18-3.2 26.8-12 30-30Z" fill="#FFFFFF"/>
+  <path d="M71 59c1.2 6 4.2 9 10.2 10.2-6 1.2-9 4.2-10.2 10.2-1.2-6-4.2-9-10.2-10.2 6-1.2 9-4.2 10.2-10.2Z" fill="#FFFFFF" fill-opacity=".9"/>
+</svg>

@@ -121,4 +121,12 @@ class DateUtilsTest {
         val ts = java.time.LocalDate.of(2026, 12, 19).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
         assertEquals("2026-12-19", DateUtils.dayKey(ts))
     }
+
+    @Test
+    fun bestStreak_findsLongestHistoricalRun() {
+        val dates = setOf("2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-10", "2026-12-11")
+        assertEquals(4, DateUtils.bestStreak(dates))
+        assertEquals(0, DateUtils.bestStreak(emptySet()))
+        assertEquals(1, DateUtils.bestStreak(setOf("2026-12-19")))
+    }
 }

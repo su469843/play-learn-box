@@ -91,6 +91,8 @@ import xyz.doaluan.ui.components.ToolScreen
 import xyz.doaluan.ui.components.ToolTextField
 import xyz.doaluan.ui.components.ToolTopBar
 import xyz.doaluan.ui.components.formatClock
+import xyz.doaluan.ui.growth.ConfettiBurst
+import xyz.doaluan.ui.icons.ToolIcons
 import xyz.doaluan.ui.theme.ToolTheme
 import kotlin.math.cos
 import kotlin.math.sin
@@ -185,6 +187,7 @@ private fun PomodoroTab(p: PomodoroState, vm: DisciplineViewModel) {
         }
     }
 
+    Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PomodoroMode.entries.forEach { mode ->
@@ -241,7 +244,7 @@ private fun PomodoroTab(p: PomodoroState, vm: DisciplineViewModel) {
                     ),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = c.accent, modifier = Modifier.size(28.dp))
+                        Icon(ToolIcons.CheckCircle, contentDescription = null, tint = c.accent, modifier = Modifier.size(28.dp))
                         Spacer(Modifier.width(6.dp))
                         Text("完成一轮！", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
                     }
@@ -268,13 +271,17 @@ private fun PomodoroTab(p: PomodoroState, vm: DisciplineViewModel) {
                 text = if (p.running) "暂停" else if (p.mode.isFocus) "开始专注" else "开始休息",
                 onClick = vm::toggle,
                 modifier = Modifier.weight(1f),
-                icon = if (p.running) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                icon = if (p.running) ToolIcons.Pause else ToolIcons.Play,
             )
-            SecondaryButton("重置", onClick = vm::reset, modifier = Modifier.weight(1f), icon = Icons.Rounded.Refresh)
+            SecondaryButton("重置", onClick = vm::reset, modifier = Modifier.weight(1f), icon = ToolIcons.Refresh)
         }
         Spacer(Modifier.height(14.dp))
         NoticeBanner("番茄工作法：专注 ${PomodoroMode.FOCUS.minutes} 分钟，短休 ${PomodoroMode.SHORT_BREAK.minutes} 分钟，长休 ${PomodoroMode.LONG_BREAK.minutes} 分钟。完成专注会自动记录打卡。")
         Spacer(Modifier.height(16.dp))
+    }
+    if (p.justFinished) {
+        ConfettiBurst(Modifier.fillMaxSize())
+    }
     }
 }
 
@@ -305,13 +312,13 @@ private fun TodoTab(todos: List<TodoEntity>, vm: DisciplineViewModel) {
                     },
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Rounded.Add, contentDescription = "添加待办", tint = if (input.isBlank()) c.textTertiary else c.onPrimaryBtn)
+                Icon(ToolIcons.Plus, contentDescription = "添加待办", tint = if (input.isBlank()) c.textTertiary else c.onPrimaryBtn)
             }
         }
         Spacer(Modifier.height(14.dp))
         if (todos.isEmpty()) {
             EmptyState(
-                icon = Icons.Rounded.Checklist,
+                icon = ToolIcons.Checklist,
                 title = "还没有待办事项",
                 subtitle = "把今天想完成的事写下来，做完之后划掉它。",
             )
@@ -370,7 +377,7 @@ private fun TodoRow(todo: TodoEntity, vm: DisciplineViewModel) {
         ) {
             if (checkScale > 0.01f) {
                 Icon(
-                    Icons.Rounded.Check,
+                    ToolIcons.Check,
                     contentDescription = null,
                     tint = Color.White,
                     modifier = Modifier

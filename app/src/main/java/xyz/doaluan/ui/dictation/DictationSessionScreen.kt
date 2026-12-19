@@ -87,6 +87,7 @@ import xyz.doaluan.ui.components.ToolCard
 import xyz.doaluan.ui.components.ToolDialog
 import xyz.doaluan.ui.components.ToolScreen
 import xyz.doaluan.ui.components.ToolTopBar
+import xyz.doaluan.ui.icons.ToolIcons
 import xyz.doaluan.ui.theme.ToolTheme
 
 @Composable
@@ -228,7 +229,7 @@ private fun SpeakerButton(speaking: Boolean, onClick: () -> Unit, size: Dp = 132
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            Icons.AutoMirrored.Rounded.VolumeUp,
+            ToolIcons.Wave,
             contentDescription = "播放读音",
             tint = if (speaking) c.onAccentContainer else c.textPrimary,
             modifier = Modifier.size(size * 0.36f),
@@ -381,7 +382,7 @@ private fun ScreenFeedbackCard(fb: ScreenFeedback, onNext: () -> Unit, onSelfGra
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        if (fb.correct) Icons.Rounded.CheckCircle else Icons.Rounded.Cancel,
+                        if (fb.correct) ToolIcons.CheckCircle else Icons.Rounded.Cancel,
                         contentDescription = null,
                         tint = if (fb.correct) c.accent else c.error,
                         modifier = Modifier.size(30.dp),
