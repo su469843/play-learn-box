@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>捣乱的工具箱 · 界面预览</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, system-ui, -apple-system, sans-serif;
+    background: #F4F4F5; color: #0D0D0D; padding: 52px 64px 56px;
+  }
+  .page { width: 1560px; margin: 0 auto; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 40px; }
+  .head .kicker { font-size: 12px; color: #10A37F; font-weight: 700; letter-spacing: 2px; margin-bottom: 10px; }
+  .head h1 { font-size: 32px; font-weight: 700; letter-spacing: -.3px; }
+  .head p { margin-top: 10px; font-size: 14px; color: #6B6B76; line-height: 1.65; }
+  .swatches { display: flex; gap: 10px; align-items: center; padding-bottom: 4px; }
+  .sw { display: flex; align-items: center; gap: 7px; font-size: 11px; color: #6B6B76; background: #fff; border: 1px solid #E9E9EC; border-radius: 999px; padding: 6px 11px 6px 7px; white-space: nowrap; }
+  .sw i { width: 16px; height: 16px; border-radius: 50%; display: block; border: 1px solid rgba(0,0,0,.08); }
+  .grid { display: grid; grid-template-columns: repeat(4, 360px); gap: 42px 40px; }
+  .cell { display: flex; flex-direction: column; }
+  .cap { margin-top: 14px; padding: 0 6px; display: flex; align-items: baseline; gap: 8px; }
+  .cap b { font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .cap span { font-size: 12px; color: #8A8A93; line-height: 1.4; }
+
+  .phone {
+    --bg: #FFFFFF; --bg2: #F7F7F8; --bg3: #EFEFF1; --card: #FFFFFF; --border: #E5E5E5; --divider: #ECECEF;
+    --text: #0D0D0D; --text2: #6B6B76; --text3: #9A9AA5;
+    --accent: #10A37F; --accent-bg: #E6F4EF; --accent-ink: #0B7A5F;
+    --btn: #0D0D0D; --btn-ink: #FFFFFF;
+    --error: #D93025; --error-bg: #FCE8E6; --warn: #B26A00; --warn-bg: #FDF2E3;
+    --paper: #FFFFFF; --ink: #111111;
+    width: 360px; height: 760px; border-radius: 40px; background: var(--bg); color: var(--text);
+    border: 1px solid rgba(13,13,13,.10);
+    box-shadow: 0 30px 60px -30px rgba(20,20,30,.28), 0 4px 14px rgba(20,20,30,.06);
+    overflow: hidden; position: relative; display: flex; flex-direction: column;
+  }
+  .phone.dark {
+    --bg: #212121; --bg2: #2A2A2A; --bg3: #333333; --card: #2A2A2A; --border: #3A3A3E; --divider: #343438;
+    --text: #ECECEC; --text2: #B4B4BC; --text3: #8E8E96;
+    --accent: #19C37D; --accent-bg: #173B31; --accent-ink: #7FE0BE;
+    --btn: #FFFFFF; --btn-ink: #0D0D0D;
+    --error: #F28B82; --error-bg: #3C2422; --warn: #F5B95F; --warn-bg: #3B3122;
+    --paper: #1B1B1B; --ink: #F2F2F2;
+    border-color: rgba(255,255,255,.10);
+  }
+
+  svg.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  svg.ic.s { width: 18px; height: 18px; }
+  svg.ic.xs { width: 15px; height: 15px; }
+  svg.ic.lg { width: 46px; height: 46px; }
+
+  .status { height: 34px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 24px 0 28px; font-size: 12px; font-weight: 700; }
+  .status svg { opacity: .9; }
+
+  .topbar { flex: none; display: flex; align-items: center; gap: 2px; padding: 2px 8px 2px 6px; min-height: 54px; }
+  .topbar .tcol { flex: 1; min-width: 0; padding-left: 4px; }
+  .topbar h2 { font-size: 18px; font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar .sub { font-size: 12px; color: var(--text2); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .iconbtn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text); flex: none; }
+  .spacer { flex: 1; }
+
+  .body { flex: 1; min-height: 0; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+  .body.sess { padding: 0 16px 12px; gap: 0; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; flex: none; }
+  .card.accent-line { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .card.flat { padding: 4px; }
+  .card.click { display: flex; align-items: center; gap: 12px; }
+
+  .label { font-size: 12px; font-weight: 600; color: var(--text3); padding: 2px 4px 0; flex: none; }
+  .h { font-size: 16px; font-weight: 600; line-height: 1.35; }
+  .b { font-size: 14px; line-height: 1.55; }
+  .sm { font-size: 12px; line-height: 1.5; }
+  .muted { color: var(--text2); }
+  .faint { color: var(--text3); }
+  .semib { font-weight: 600; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .col { display: flex; flex-direction: column; }
+  .grow { flex: 1; min-width: 0; }
+
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 14px; background: var(--btn); color: var(--btn-ink); font-size: 14px; font-weight: 600; width: 100%; flex: none; }
+  .btn svg.ic { width: 18px; height: 18px; }
+  .btn.ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .btn.sm { height: 44px; padding: 0 14px; width: auto; border-radius: 13px; font-size: 13px; }
+  .btn.tiny { height: 38px; padding: 0 14px; width: auto; border-radius: 12px; font-size: 12px; }
+  .btns { display: flex; gap: 10px; flex: none; }
+  .btns .btn { flex: 1; }
+
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; flex: none; }
+  .chip { padding: 8px 14px; border-radius: 999px; background: var(--bg2); color: var(--text2); font-size: 13px; font-weight: 600; white-space: nowrap; line-height: 1; }
+  .chip.on { background: var(--btn); color: var(--btn-ink); }
+  .tag { display: inline-flex; align-items: center; padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; background: var(--bg2); color: var(--text2); white-space: nowrap; line-height: 1.35; }
+  .tag.accent { background: var(--accent-bg); color: var(--accent-ink); }
+  .tag.warn { background: var(--warn-bg); color: var(--warn); }
+  .tag.red { background: var(--error-bg); color: var(--error); }
+
+  .banner { background: var(--bg2); color: var(--text2); border-radius: 12px; padding: 11px 13px; font-size: 12.5px; line-height: 1.55; flex: none; }
+  .banner.ok { background: var(--accent-bg); color: var(--accent-ink); }
+
+  .prog { height: 3px; background: var(--bg3); border-radius: 99px; overflow: hidden; flex: none; }
+  .prog i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+
+  .iconbox { width: 42px; height: 42px; border-radius: 12px; background: var(--bg2); display: flex; align-items: center; justify-content: center; color: var(--text); flex: none; }
+  .iconbox.accent { background: var(--accent-bg); color: var(--accent-ink); }
+  .iconbox.sm { width: 38px; height: 38px; }
+
+  .qcard { background: var(--bg2); border-radius: 14px; padding: 13px 14px; display: flex; flex-direction: column; gap: 2px; flex: none; }
+  .qcard .t { font-size: 14px; font-weight: 600; }
+  .qcard .s { font-size: 12px; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: none; }
+
+  .nav { flex: none; border-top: 1px solid var(--divider); height: 62px; display: flex; align-items: center; background: var(--bg); }
+  .nav .item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--text3); font-size: 11px; font-weight: 600; }
+  .nav .item.on { color: var(--text); }
+  .nav .pillwrap { position: relative; width: 40px; height: 26px; display: flex; align-items: center; justify-content: center; }
+  .nav .item.on .pillwrap::before { content: ""; position: absolute; inset: 0; background: var(--bg2); border-radius: 999px; }
+  .nav .pillwrap svg { position: relative; width: 20px; height: 20px; }
+
+  .sr { border-top: 1px solid var(--divider); }
+  .srow { display: flex; align-items: center; gap: 10px; padding: 8px 10px; }
+  .srow .iconbox { width: 34px; height: 34px; border-radius: 10px; }
+  .srow .iconbox svg.ic { width: 18px; height: 18px; }
+  .srow .t { font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+  .srow .s { font-size: 11.5px; color: var(--text2); margin-top: 1px; line-height: 1.3; }
+  .srow .chev { color: var(--text3); }
+
+  /* 听写 */
+  .sesshead { display: flex; align-items: center; gap: 2px; padding: 4px 0 2px; min-height: 52px; flex: none; }
+  .sesshead .tcol { flex: 1; min-width: 0; padding-left: 2px; }
+  .sesshead .t { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sesshead .s { font-size: 12px; color: var(--text2); }
+  .sesshead .count { font-size: 13px; color: var(--text2); font-weight: 600; padding-right: 10px; }
+  .speakerwrap { display: flex; flex-direction: column; align-items: center; padding-top: 14px; flex: none; }
+  .speaker { width: 132px; height: 132px; border-radius: 50%; background: var(--accent-bg); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 9%, transparent); }
+  .speaker svg.ic { width: 48px; height: 48px; }
+  .speaker.small { width: 64px; height: 64px; box-shadow: none; }
+  .speaker.small svg.ic { width: 26px; height: 26px; }
+  .prompt { text-align: center; margin-top: 18px; flex: none; }
+  .prompt .t { font-size: 16px; font-weight: 600; }
+  .prompt .s { font-size: 12px; color: var(--text2); margin-top: 4px; }
+
+  .canvas { flex: 1; min-height: 0; background: var(--paper); border: 1px solid var(--border); border-radius: 16px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .hand { font-family: "Ink Free", "Segoe Script", "Comic Sans MS", cursive; font-size: 82px; color: var(--ink); transform: rotate(-4deg); letter-spacing: 3px; }
+  .canvas .corner { position: absolute; left: 14px; top: 12px; font-size: 11px; font-weight: 600; color: var(--text3); }
+  .toolbar { display: flex; align-items: center; gap: 8px; padding-top: 10px; flex: none; }
+
+  /* 检验答题 */
+  .opt { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--card); flex: none; }
+  .opt.on { border-color: var(--accent); }
+  .radio { width: 20px; height: 20px; border-radius: 50%; background: var(--bg2); flex: none; display: flex; align-items: center; justify-content: center; }
+  .opt.on .radio { background: var(--accent); }
+  .opt.on .radio i { width: 8px; height: 8px; border-radius: 50%; background: #fff; display: block; }
+  .opt .txt { font-size: 16px; }
+
+  /* 报告 markdown */
+  .md h3 { font-size: 14px; font-weight: 600; margin: 8px 0 3px; }
+  .md h3:first-child { margin-top: 0; }
+  .md p { font-size: 12.5px; line-height: 1.55; color: var(--text); margin: 2px 0; }
+  .md li { font-size: 12.5px; line-height: 1.55; margin: 2px 0 2px 2px; display: flex; gap: 8px; }
+  .md li::before { content: "•"; color: var(--text2); }
+
+  /* 背单词 */
+  .flash { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; }
+  .flash .term { font-size: 30px; font-weight: 700; letter-spacing: .2px; text-align: center; }
+  .flash .hint { font-size: 14px; color: var(--text2); margin-top: 6px; }
+  .speaker.circle52 { width: 52px; height: 52px; box-shadow: none; margin-top: 14px; }
+  .speaker.circle52 svg.ic { width: 24px; height: 24px; }
+  .flash .divider { width: 100%; height: 1px; background: var(--divider); margin: 16px 0; }
+  .flash .meaning { font-size: 18px; font-weight: 600; color: var(--accent); text-align: center; }
+
+  /* 番茄钟 */
+  .ringwrap { position: relative; width: 250px; height: 250px; margin: 6px auto 4px; flex: none; }
+  .ringcenter { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ringcenter .time { font-size: 50px; font-weight: 600; letter-spacing: 1px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .ringcenter .mode { font-size: 14px; color: var(--text2); margin-top: 8px; }
+  .ringcenter .done { font-size: 12px; color: var(--text3); margin-top: 3px; }
+
+  /* 待办 */
+  .addrow { display: flex; align-items: center; gap: 8px; flex: none; }
+  .input { flex: 1; height: 50px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg); display: flex; align-items: center; padding: 0 14px; color: var(--text3); font-size: 15px; }
+  .addbtn { width: 50px; height: 50px; border-radius: 14px; background: var(--btn); color: var(--btn-ink); display: flex; align-items: center; justify-content: center; flex: none; }
+  .todo { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); flex: none; }
+  .todo.done { background: var(--bg2); }
+  .cbox { width: 24px; height: 24px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); flex: none; display: flex; align-items: center; justify-content: center; }
+  .todo.done .cbox { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .todo .tt { flex: 1; font-size: 15px; line-height: 1.4; }
+  .todo.done .tt { color: var(--text3); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .todo .del { color: var(--text3); display: flex; }
+
+  /* 表单 */
+  .field { border: 1px solid var(--border); border-radius: 14px; padding: 8px 14px 9px; background: var(--bg); flex: none; }
+  .field.focus { border-color: var(--accent); }
+  .field .fl { font-size: 11px; font-weight: 600; color: var(--text3); }
+  .field.focus .fl { color: var(--accent); }
+  .field .fv { font-size: 15px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .foot { margin-top: 46px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #8A8A93; padding: 0 6px; }
+  .foot b { color: #6B6B76; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.8 12 3.6l8.5 7.2"/><path d="M5.5 9.4V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.4"/><path d="M9.7 21v-5.6h4.6V21"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 5.5C4.5 4.1 5.6 3 7 3h12v13.5H7c-1 0-1.9.4-2.5 1z"/><path d="M4.5 17.5c.6-.6 1.5-1 2.5-1h12V21H7c-1.4 0-2.5-1.1-2.5-2.5z"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9.4 9.5a2.6 2.6 0 1 1 3.7 2.3c-.7.4-1.1.9-1.1 1.8"/><circle cx="12" cy="16.8" r=".7" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.2" r="7.8"/><path d="M12 9.2v4l2.5 1.9"/><path d="M9.5 2.8h5"/><path d="M12 2.8v2.6"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3.2c.9 3 5 4.4 5 8.8a5 5 0 0 1-10 0c0-1.8.9-2.9 1.9-3.9.1 1.4.9 2 1.4 2.1C10.4 7.3 11.1 5.2 12 3.2z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4.2 12a7.8 7.8 0 0 1 13.6-5.2L19.8 8.7"/><path d="M19.8 4.2v4.5h-4.5"/><path d="M19.8 12a7.8 7.8 0 0 1-13.6 5.2L4.2 15.3"/><path d="M4.2 19.8v-4.5h4.5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.2 7.8h2.9l1.5-2.2h6.8l1.5 2.2h2.9a1 1 0 0 1 1 1v9.4a1 1 0 0 1-1 1H4.2a1 1 0 0 1-1-1V8.8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.2"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4.2 9.6v4.8h3.2l4.3 3.6V6L7.4 9.6z"/><path d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.5 4.5L19 7.4"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5.5 8.5 12l6.5 6.5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0"/><path d="M12 17.4v3.1"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.6 13.6 4.2 9.2l4.4-4.4"/><path d="M4.6 9.2h9.8a5.4 5.4 0 0 1 0 10.8h-3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14"/><path d="M9.2 7V5.2a1 1 0 0 1 1-1h3.6a1 1 0 0 1 1 1V7"/><path d="M7.2 7l.9 12.2a1 1 0 0 0 1 .9h5.8a1 1 0 0 0 1-.9L16.8 7"/></symbol>
+  <symbol id="i-checkcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.3l2.5 2.5 4.8-5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 4.5l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><path d="M18 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.6 11a7.8 7.8 0 0 0-14.2-4L4 8.6"/><path d="M4 4.2v4.6h4.6"/><path d="M4.4 13a7.8 7.8 0 0 0 14.2 4L20 15.4"/><path d="M20 19.8v-4.6h-4.6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v6A2.5 2.5 0 0 1 17 15h-5.5L7 19v-4a2.5 2.5 0 0 1-2.5-2.5z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12S6.2 5.8 12 5.8 21.2 12 21.2 12 17.8 18.2 12 18.2 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><path d="M4.5 19.5V11"/><path d="M9.5 19.5V6"/><path d="M14.5 19.5v-6"/><path d="M19.5 19.5V9"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M12 3.5v11"/><path d="M8 7.5l4-4 4 4"/><path d="M4 20.5h16"/><path d="M8 17.5l4-3.5 4 3.5" opacity="0"/></symbol>
+  <symbol id="i-event" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.2"/><path d="M8 3.2v3.6M16 3.2v3.6M4 10h16"/><path d="M8.6 14.8l2.2 2.2 4.4-4.4"/></symbol>
+  <symbol id="i-psych" viewBox="0 0 24 24"><path d="M9.2 18.2h5.6M10 21h4"/><path d="M12 3.5a6.3 6.3 0 0 0-3.8 11.4c.6.5 1 1.2 1 2h5.6c0-.8.4-1.5 1-2A6.3 6.3 0 0 0 12 3.5z"/></symbol>
+  <symbol id="i-status" viewBox="0 0 46 12"><rect x="0" y="7" width="2.6" height="4.5" rx=".8" fill="currentColor"/><rect x="4" y="5" width="2.6" height="6.5" rx=".8" fill="currentColor"/><rect x="8" y="3" width="2.6" height="8.5" rx=".8" fill="currentColor"/><rect x="12" y="1" width="2.6" height="10.5" rx=".8" fill="currentColor"/><path d="M20 4.2a7 7 0 0 1 9 0M21.7 6.4a4.6 4.6 0 0 1 5.6 0M23.6 8.7a2 2 0 0 1 1.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><rect x="32" y="1.5" width="12" height="9" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="34" y="3.5" width="6.5" height="5" rx="1.2" fill="currentColor"/><rect x="44.6" y="4.2" width="1.4" height="3.6" rx=".7" fill="currentColor"/></symbol>
+</svg>
+
+<div class="page">
+  <div class="head">
+    <div>
+      <div class="kicker">捣乱的工具箱 · 1.0.0 · UI 预览</div>
+      <h1>OpenAI / ChatGPT 式极简界面预览</h1>
+      <p>按真实实现还原：白底 + 近黑文字 + 浅灰细描边卡片 + 单一绿色强调色；无渐变、无玻璃拟态，支持深色模式。</p>
+    </div>
+    <div class="swatches">
+      <div class="sw"><i style="background:#0D0D0D"></i>主色 #0D0D0D</div>
+      <div class="sw"><i style="background:#FFFFFF"></i>底色 #FFFFFF</div>
+      <div class="sw"><i style="background:#F7F7F8"></i>浅灰 #F7F7F8</div>
+      <div class="sw"><i style="background:#E5E5E5"></i>描边 #E5E5E5</div>
+      <div class="sw"><i style="background:#10A37F"></i>强调 #10A37F</div>
+      <div class="sw"><i style="background:#212121"></i>深色 #212121</div>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <!-- 01 今日 -->
+    <div class="cell">
+      <div class="phone">
+        <div class="status"><span>9:41</span><svg width="46" height="12"><use href="#i-status"/></svg></div>
+        <div class="body">
+          <div class="row" style="padding: 4px 4px 2px;">
+            <div class="grow col">
+              <div class="sm faint semib">12 月 19 日 · 星期六</div>
+              <div style="font-size:24px;font-weight:600;margin-top:2px;">下午好</div>
+            </div>
+            <div class="row" style="background:var(--bg2);border-radius:999px;padding:8px 12px;gap:4px;">
+              <svg class="ic s" style="color:var(--accent);"><use href="#i-flame"/></svg>
+              <span class="semib" style="font-size:13px;">连续 3 天</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="row">
+              <div class="grow col">
+                <div class="h">今日已打卡</div>
+                <div class="sm muted" style="margin-top:2px;">听写 · 检验 · 背诵</div>
+              </div>
+              <svg class="ic" style="width:28px;height:28px;color:var(--accent);"><use href="#i-checkcircle"/></svg>
+            </div>
+          </div>
+          <div class="card accent-line click">
+            <div class="iconbox accent"><svg class="ic" style="width:22px;height:22px;"><use href="#i-repeat"/></svg></div>
+            <div class="grow col">
+              <div class="h">今日待复习</div>
+              <div class="sm muted" style="margin-top:2px;">艾宾浩斯提醒：有 7 个词条到期待复习</div>
+            </div>
+            <svg class="ic s" style="color:var(--text3);"><use href="#i-chevron"/></svg>
+          </div>
+          <div class="label" style="margin-top:2px;">快捷开始</div>
+          <div class="two">
+            <div class="qcard"><div class="iconbox sm" style="margin-bottom:8px;"><svg class="ic s"><use href="#i-camera"/></svg></div><div class="t">拍照建词库</div><div class="s">AI 整理成词库</div></div>
+            <div class="qcard"><div class="iconbox sm" style="margin-bottom:8px;"><svg class="ic s"><use href="#i-volume"/></svg></div><div class="t">开始听写</div><div class="s">语文 · 数学 · 英语</div></div>
+            <div class="qcard"><div class="iconbox sm" style="margin-bottom:8px;"><svg class="ic s"><use href="#i-quiz"/></svg></div><div class="t">AI 检验</div><div class="s">出题 + 分析报告</div></div>
+            <div class="qcard"><div class="iconbox sm" style="margin-bottom:8px;"><svg class="ic s"><use href="#i-timer"/></svg></div><div class="t">番茄专注</div><div class="s">自律 · 待办清单</div></div>
+          </div>
+          <div class="label" style="margin-top:2px;">最近的分析报告</div>
+          <div class="card" style="padding:14px 16px;">
+            <div class="semib" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">检验报告 · Unit 3 单词 · 12-19 10:24</div>
+            <div class="sm muted" style="margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">本次共 10 题，答对 8 题。看词选义和听音写词掌握得不错，主要失分在「看义写词」的拼写细节，下次会加强词尾拼写练习…</div>
+            <div class="sm faint" style="margin-top:6px;">今天 10:24</div>
+          </div>
+          <div class="sm faint" style="padding:0 4px;">共 6 个本子 · 86 个词条</div>
+        </div>
+        <div class="nav">
+          <div class="item on"><div class="pillwrap"><svg><use href="#i-home"/></svg></div><span>今日</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-book"/></svg></div><span>词库</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-quiz"/></svg></div><span>检验</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-timer"/></svg></div><span>自律</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-settings"/></svg></div><span>设置</span></div>
+        </div>
+      </div>
+      <div class="cap"><b>① 今日（首页）</b><span>打卡状态 · 艾宾浩斯待复习提醒 · 快捷入口 · 最近报告</span></div>
+    </div>
+
+    <!-- 02 词库 -->
+    <div class="cell">
+      <div class="phone">
+        <div class="status"><span>9:41</span><svg width="46" height="12"><use href="#i-status"/></svg></div>
+        <div class="topbar">
+          <div class="tcol"><h2>词库</h2></div>
+          <div class="iconbtn"><svg class="ic"><use href="#i-plus"/></svg></div>
+          <div class="iconbtn"><svg class="ic"><use href="#i-camera"/></svg></div>
+        </div>
+        <div class="body" style="gap:10px;">
+          <div class="two">
+            <div class="qcard"><div class="iconbox sm" style="margin-bottom:6px;"><svg class="ic s"><use href="#i-camera"/></svg></div><div class="t" style="font-size:13px;">拍照建词库</div><div class="s">拍张照片，AI 自动整理</div></div>
+            <div class="qcard"><div class="iconbox sm" style="margin-bottom:6px;"><svg class="ic s"><use href="#i-plus"/></svg></div><div class="t" style="font-size:13px;">新建词库</div><div class="s">手动添加词条</div></div>
+          </div>
+          <div class="label">我的词库（3）</div>
+          <div class="card click" style="padding:11px 12px;">
+            <div class="iconbox" style="width:40px;height:40px;">英</div>
+            <div class="grow col"><div class="h" style="font-size:15px;">Unit 3 单词</div><div class="row" style="margin-top:3px;gap:6px;"><span class="tag">英语</span><span class="sm muted">24 个词条</span></div></div>
+            <svg class="ic s" style="color:var(--text3);"><use href="#i-chevron"/></svg>
+          </div>
+          <div class="card click" style="padding:11px 12px;">
+            <div class="iconbox" style="width:40px;height:40px;">语</div>
+            <div class="grow col"><div class="h" style="font-size:15px;">三年级古诗</div><div class="row" style="margin-top:3px;gap:6px;"><span class="tag">语文</span><span class="sm muted">12 个词条</span></div></div>
+            <svg class="ic s" style="color:var(--text3);"><use href="#i-chevron"/></svg>
+          </div>
+          <div class="card click" style="padding:11px 12px;">
+            <div class="iconbox" style="width:40px;height:40px;">数</div>
+            <div class="grow col"><div class="h" style="font-size:15px;">口算练习</div><div class="row" style="margin-top:3px;gap:6px;"><span class="tag">数学</span><span class="sm muted">20 个词条</span></div></div>
+            <svg class="ic s" style="color:var(--text3);"><use href="#i-chevron"/></svg>
+          </div>
+          <div class="row" style="padding:2px 4px 0;">
+            <span class="label" style="padding:0;">错题本（3）</span>
+            <div class="spacer"></div>
+            <span style="font-size:13px;font-weight:600;color:var(--accent);">+ 新建错题本</span>
+          </div>
+          <div class="card click" style="padding:10px 12px;">
+            <div class="iconbox" style="width:38px;height:38px;font-size:14px;font-weight:600;">英</div>
+            <div class="grow col"><div class="semib" style="font-size:14px;">英语错题本</div><div class="row" style="margin-top:2px;gap:6px;"><span class="tag">英语</span><span class="sm muted">3 个词条</span><span class="sm faint">错题本</span></div></div>
+            <svg class="ic s" style="color:var(--text3);"><use href="#i-chevron"/></svg>
+          </div>
+          <div class="card click" style="padding:10px 12px;">
+            <div class="iconbox" style="width:38px;height:38px;font-size:14px;font-weight:600;">语</div>
+            <div class="grow col"><div class="semib" style="font-size:14px;">语文错题本</div><div class="row" style="margin-top:2px;gap:6px;"><span class="tag">语文</span><span class="sm muted">2 个词条</span><span class="sm faint">错题本</span></div></div>
+            <svg class="ic s" style="color:var(--text3);"><use href="#i-chevron"/></svg>
+          </div>
+          <div class="card click" style="padding:10px 12px;">
+            <div class="iconbox" style="width:38px;height:38px;font-size:14px;font-weight:600;">数</div>
+            <div class="grow col"><div class="semib" style="font-size:14px;">数学错题本</div><div class="row" style="margin-top:2px;gap:6px;"><span class="tag">数学</span><span class="sm muted">5 个词条</span><span class="sm faint">错题本</span></div></div>
+            <svg class="ic s" style="color:var(--text3);"><use href="#i-chevron"/></svg>
+          </div>
+        </div>
+        <div class="nav">
+          <div class="item"><div class="pillwrap"><svg><use href="#i-home"/></svg></div><span>今日</span></div>
+          <div class="item on"><div class="pillwrap"><svg><use href="#i-book"/></svg></div><span>词库</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-quiz"/></svg></div><span>检验</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-timer"/></svg></div><span>自律</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-settings"/></svg></div><span>设置</span></div>
+        </div>
+      </div>
+      <div class="cap"><b>② 词库</b><span>拍照建词库入口 · 多词库 · 内置错题本</span></div>
+    </div>
+
+    <!-- 03 听写·本子上写 -->
+    <div class="cell">
+      <div class="phone">
+        <div class="status"><span>9:41</span><svg width="46" height="12"><use href="#i-status"/></svg></div>
+        <div class="body sess">
+          <div class="sesshead">
+            <div class="iconbtn"><svg class="ic"><use href="#i-x"/></svg></div>
+            <div class="tcol"><div class="t">Unit 3 单词</div><div class="s">本子上写 · 自己批改</div></div>
+            <div class="count">3 / 24</div>
+          </div>
+          <div class="prog" style="margin: 2px 0 0;"><i style="width:12.5%"></i></div>
+          <div class="col" style="align-items:center;flex:1;min-height:0;padding:0 4px;">
+            <div class="speakerwrap">
+              <div class="speaker"><svg class="ic"><use href="#i-volume"/></svg></div>
+              <div class="prompt"><div class="t">听发音，写下你听到的单词</div><div class="s">听不清可以点喇叭再听一遍</div></div>
+            </div>
+            <div class="spacer"></div>
+            <div class="card" style="width:100%;padding:18px;">
+              <div class="sm faint semib">参考答案</div>
+              <div style="font-size:24px;font-weight:600;margin-top:4px;">environment</div>
+              <div class="b muted" style="margin-top:4px;">/ɪnˈvaɪrənmənt/</div>
+              <div class="b muted">n. 环境；周围状况</div>
+              <div class="btns" style="margin-top:14px;">
+                <div class="btn">我写对了</div>
+                <div class="btn ghost">我写错了</div>
+              </div>
+            </div>
+            <div style="height:8px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><b>③ 听写 · 本子上写</b><span>朗读 → 本子作答 → 核对答案 → 自评对错</span></div>
+    </div>
+
+    <!-- 04 屏幕手写 -->
+    <div class="cell">
+      <div class="phone">
+        <div class="status"><span>9:41</span><svg width="46" height="12"><use href="#i-status"/></svg></div>
+        <div class="body sess">
+          <div class="sesshead">
+            <div class="iconbtn"><svg class="ic"><use href="#i-x"/></svg></div>
+            <div class="tcol"><div class="t">Unit 3 单词</div><div class="s">屏幕手写 · 实验性</div></div>
+            <div class="count">5 / 24</div>
+          </div>
+          <div class="prog" style="margin: 2px 0 0;"><i style="width:20.8%"></i></div>
+          <div class="row" style="margin-top:12px;gap:12px;flex:none;">
+            <div class="speaker small"><svg class="ic"><use href="#i-volume"/></svg></div>
+            <div class="grow col">
+              <div style="font-size:14px;font-weight:600;">听发音，写下你听到的单词</div>
+              <div class="sm muted" style="margin-top:2px;">实验性功能：手写识别可能有误差，推荐用本子写。横屏、竖屏都支持。</div>
+            </div>
+          </div>
+          <div class="canvas" style="margin-top:10px;">
+            <div class="corner">手写区</div>
+            <div class="hand">desert</div>
+          </div>
+          <div class="toolbar">
+            <div class="btn ghost sm"><svg class="ic s"><use href="#i-undo"/></svg>撤销</div>
+            <div class="btn ghost sm"><svg class="ic s"><use href="#i-trash"/></svg>清空</div>
+            <div class="spacer"></div>
+            <div class="btn sm"><svg class="ic s"><use href="#i-check"/></svg>提交批改</div>
+          </div>
+          <div class="sm faint" style="margin-top:8px;padding:0 2px;">提交后先本地识别对比，不像的交给 AI 视觉判断；AI 不可用时回退自评。</div>
+        </div>
+      </div>
+      <div class="cap"><b>④ 屏幕手写（实验性）</b><span>横竖屏自适应 · 本地墨水识别 + AI 视觉兜底</span></div>
+    </div>
+
+    <!-- 05 检验答题 -->
+    <div class="cell">
+      <div class="phone">
+        <div class="status"><span>9:41</span><svg width="46" height="12"><use href="#i-status"/></svg></div>
+        <div class="body sess">
+          <div class="sesshead">
+            <div class="iconbtn"><svg class="ic"><use href="#i-x"/></svg></div>
+            <div class="tcol"><div class="t">Unit 3 单词</div><div class="s">第 4 / 10 题</div></div>
+            <span class="tag" style="margin-right:10px;">看词选义</span>
+          </div>
+          <div class="prog" style="margin: 2px 0 0;"><i style="width:40%"></i></div>
+          <div class="card" style="margin-top:12px;padding:18px;">
+            <div class="sm faint semib">选择作答</div>
+            <div style="font-size:19px;font-weight:600;margin-top:8px;">environment</div>
+          </div>
+          <div class="col" style="gap:8px;margin-top:14px;">
+            <div class="opt on"><div class="radio"><i></i></div><div class="txt">环境；周围状况</div></div>
+            <div class="opt"><div class="radio"></div><div class="txt">实验；试验</div></div>
+            <div class="opt"><div class="radio"></div><div class="txt">政府；治理</div></div>
+            <div class="opt"><div class="radio"></div><div class="txt">发展；进展</div></div>
+          </div>
+          <div class="spacer"></div>
+          <div class="btn">提交答案</div>
+        </div>
+      </div>
+      <div class="cap"><b>⑤ 检验 · 答题</b><span>AI 出题，选择 / 输入作答（输入题支持语音）</span></div>
+    </div>
+
+    <!-- 06 检验报告 -->
+    <div class="cell">
+      <div class="phone">
+        <div class="status"><span>9:41</span><svg width="46" height="12"><use href="#i-status"/></svg></div>
+        <div class="topbar">
+          <div class="iconbtn"><svg class="ic"><use href="#i-back"/></svg></div>
+          <div class="tcol"><h2>检验报告</h2><div class="sub">Unit 3 单词</div></div>
+        </div>
+        <div class="body" style="gap:8px;">
+          <div class="card" style="padding:12px 16px;">
+            <div class="b muted">Unit 3 单词</div>
+            <div class="row" style="margin-top:2px;">
+              <span style="font-size:26px;font-weight:700;">8</span>
+              <span class="semib muted" style="font-size:15px;padding-top:5px;"> / 10 正确</span>
+              <div class="spacer"></div>
+              <span class="tag accent">正确率 80%</span>
+            </div>
+            <div class="sm faint" style="margin-top:2px;">12-19 10:24</div>
+          </div>
+          <div class="label">作答回顾</div>
+          <div class="card" style="padding:11px 13px;border-color:var(--border);">
+            <div class="row"><span class="tag">看词写义</span><div class="spacer"></div><span class="tag red">答错</span></div>
+            <div class="semib" style="font-size:14px;margin-top:6px;">6. 发展；进展</div>
+            <div style="font-size:13px;color:var(--error);margin-top:4px;">你的作答：develope</div>
+            <div style="font-size:13px;color:var(--accent);">正确答案：develop</div>
+            <div class="sm muted" style="margin-top:1px;">解析：develop 末尾没有 e，注意与 development 区分。</div>
+          </div>
+          <div class="label">AI 分析报告</div>
+          <div class="card md" style="padding:12px 14px;">
+            <div class="sm faint semib" style="margin-bottom:4px;">检验报告 · Unit 3 单词 · 12-19 10:24</div>
+            <h3>总体评价</h3>
+            <p>本次 10 题答对 8 题。看词选义与听音写词不错，失分集中在「看义写词」的拼写细节。</p>
+            <h3>薄弱知识点</h3>
+            <li>词尾拼写：develop / develope、environment 的字母组合</li>
+            <h3>下次出题建议</h3>
+            <li>提高看义写词比例，重点考察 -ment / -ing 结尾拼写</li>
+            <div class="banner ok" style="margin-top:7px;padding:8px 11px;font-size:12px;">报告已保存到「全局记忆」，下一次 AI 出题会自动参考。</div>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><b>⑥ 检验报告</b><span>得分 + 错题回顾 + AI 分析报告（存入全局记忆）</span></div>
+    </div>
+
+    <!-- 07 背单词 -->
+    <div class="cell">
+      <div class="phone">
+        <div class="status"><span>9:41</span><svg width="46" height="12"><use href="#i-status"/></svg></div>
+        <div class="topbar">
+          <div class="iconbtn"><svg class="ic"><use href="#i-back"/></svg></div>
+          <div class="tcol"><h2>Unit 3 单词</h2><div class="sub">背诵 · 艾宾浩斯间隔复习</div></div>
+        </div>
+        <div class="body">
+          <div class="row" style="padding:0 4px;">
+            <span class="semib" style="font-size:13px;color:var(--text2);">5 / 18</span>
+            <div class="spacer"></div>
+            <span class="sm faint">记住 3 · 没记住 1</span>
+          </div>
+          <div class="prog" style="margin:0 4px;"><i style="width:22%"></i></div>
+          <div class="card" style="flex:1;min-height:0;display:flex;flex-direction:column;padding:20px;">
+            <div class="row"><span class="tag warn">复习</span><span class="sm muted">Unit 3 单词</span></div>
+            <div class="spacer"></div>
+            <div class="flash">
+              <div class="term">environment</div>
+              <div class="hint">/ɪnˈvaɪrənmənt/ n.</div>
+              <div class="speaker circle52"><svg class="ic"><use href="#i-volume"/></svg></div>
+              <div class="divider"></div>
+              <div class="meaning">n. 环境；周围状况</div>
+            </div>
+            <div class="spacer"></div>
+          </div>
+          <div class="btns">
+            <div class="btn">我记住了</div>
+            <div class="btn ghost">没记住</div>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><b>⑦ 背单词 / 间隔复习</b><span>翻卡 + 朗读，按艾宾浩斯安排下次复习</span></div>
+    </div>
+
+    <!-- 08 番茄钟 -->
+    <div class="cell">
+      <div class="phone">
+        <div class="status"><span>9:41</span><svg width="46" height="12"><use href="#i-status"/></svg></div>
+        <div class="topbar">
+          <div class="tcol" style="padding-left:12px;"><h2>自律</h2><div class="sub">番茄钟 · 待办清单 · 打卡</div></div>
+        </div>
+        <div class="body" style="align-items:center;">
+          <div class="chips" style="align-self:flex-start;">
+            <span class="chip on">番茄钟</span>
+            <span class="chip">待办清单（3）</span>
+          </div>
+          <div class="chips" style="margin-top:4px;">
+            <span class="chip on">专注</span><span class="chip">短休</span><span class="chip">长休</span>
+          </div>
+          <div class="ringwrap">
+            <svg viewBox="0 0 270 270" width="250" height="250">
+              <circle cx="135" cy="135" r="128" fill="none" style="stroke:var(--bg3)" stroke-width="14"/>
+              <circle cx="135" cy="135" r="128" fill="none" style="stroke:var(--accent)" stroke-width="14" stroke-linecap="round" stroke-dasharray="498.6 804.25" transform="rotate(-90 135 135)"/>
+              <circle cx="47.4" cy="228.3" r="8.7" style="fill:var(--accent)"/>
+              <circle cx="47.4" cy="228.3" r="3.6" style="fill:var(--bg)"/>
+            </svg>
+            <div class="ringcenter">
+              <div class="time">14:32</div>
+              <div class="mode">专注中</div>
+              <div class="done">今日已完成 2 个专注</div>
+            </div>
+          </div>
+          <div class="btns" style="width:100%;margin-top:10px;">
+            <div class="btn"><svg class="ic"><use href="#i-pause"/></svg>暂停</div>
+            <div class="btn ghost"><svg class="ic"><use href="#i-refresh"/></svg>重置</div>
+          </div>
+          <div class="banner" style="margin-top:12px;width:100%;">番茄工作法：专注 25 分钟，短休 5 分钟，长休 15 分钟。完成专注会自动记录打卡。</div>
+        </div>
+        <div class="nav">
+          <div class="item"><div class="pillwrap"><svg><use href="#i-home"/></svg></div><span>今日</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-book"/></svg></div><span>词库</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-quiz"/></svg></div><span>检验</span></div>
+          <div class="item on"><div class="pillwrap"><svg><use href="#i-timer"/></svg></div><span>自律</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-settings"/></svg></div><span>设置</span></div>
+        </div>
+      </div>
+      <div class="cap"><b>⑧ 自律 · 番茄钟</b><span>环形进度 + 呼吸动画 + 完成提示（小动画）</span></div>
+    </div>
+
+    <!-- 09 待办清单 -->
+    <div class="cell">
+      <div class="phone">
+        <div class="status"><span>9:41</span><svg width="46" height="12"><use href="#i-status"/></svg></div>
+        <div class="topbar">
+          <div class="tcol" style="padding-left:12px;"><h2>自律</h2><div class="sub">番茄钟 · 待办清单 · 打卡</div></div>
+        </div>
+        <div class="body">
+          <div class="chips">
+            <span class="chip">番茄钟</span>
+            <span class="chip on">待办清单（3）</span>
+          </div>
+          <div class="addrow">
+            <div class="input">添加一个待办，例如：背 20 个单词</div>
+            <div class="addbtn"><svg class="ic"><use href="#i-plus"/></svg></div>
+          </div>
+          <div class="todo"><div class="cbox"></div><div class="tt">背 20 个 Unit 3 单词</div><div class="del"><svg class="ic s"><use href="#i-trash"/></svg></div></div>
+          <div class="todo"><div class="cbox"></div><div class="tt">完成数学口算一页</div><div class="del"><svg class="ic s"><use href="#i-trash"/></svg></div></div>
+          <div class="todo"><div class="cbox"></div><div class="tt">复习语文古诗两首</div><div class="del"><svg class="ic s"><use href="#i-trash"/></svg></div></div>
+          <div class="label" style="margin-top:2px;">已完成（2）</div>
+          <div class="todo done"><div class="cbox"><svg class="ic xs"><use href="#i-check"/></svg></div><div class="tt">订正英语听写错词</div><div class="del"><svg class="ic s"><use href="#i-trash"/></svg></div></div>
+          <div class="todo done"><div class="cbox"><svg class="ic xs"><use href="#i-check"/></svg></div><div class="tt">预习语文第五课</div><div class="del"><svg class="ic s"><use href="#i-trash"/></svg></div></div>
+          <div class="spacer"></div>
+          <div class="banner">勾选完成后会有划线动画，并自动记录今日打卡。</div>
+        </div>
+        <div class="nav">
+          <div class="item"><div class="pillwrap"><svg><use href="#i-home"/></svg></div><span>今日</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-book"/></svg></div><span>词库</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-quiz"/></svg></div><span>检验</span></div>
+          <div class="item on"><div class="pillwrap"><svg><use href="#i-timer"/></svg></div><span>自律</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-settings"/></svg></div><span>设置</span></div>
+        </div>
+      </div>
+      <div class="cap"><b>⑨ 自律 · 待办清单</b><span>添加任务 · 完成勾选 + 划线动画</span></div>
+    </div>
+
+    <!-- 10 设置 -->
+    <div class="cell">
+      <div class="phone">
+        <div class="status"><span>9:41</span><svg width="46" height="12"><use href="#i-status"/></svg></div>
+        <div class="topbar"><div class="tcol" style="padding-left:12px;"><h2>设置</h2></div></div>
+        <div class="body" style="gap:6px;">
+          <div class="label">AI 配置</div>
+          <div class="card flat">
+            <div class="srow"><div class="iconbox"><svg class="ic"><use href="#i-chat"/></svg></div><div class="grow"><div class="t">文本模型</div><div class="s">DeepSeek · deepseek-chat</div></div><svg class="ic s chev"><use href="#i-chevron"/></svg></div>
+            <div class="sr"></div>
+            <div class="srow"><div class="iconbox"><svg class="ic"><use href="#i-eye"/></svg></div><div class="grow"><div class="t">视觉模型（拍照识别）</div><div class="s">阿里云百炼 · qwen-vl-max</div></div><svg class="ic s chev"><use href="#i-chevron"/></svg></div>
+            <div class="sr"></div>
+            <div class="srow"><div class="iconbox"><svg class="ic"><use href="#i-mic"/></svg></div><div class="grow"><div class="t">语音识别</div><div class="s">本地 SenseVoice（离线）</div></div><svg class="ic s chev"><use href="#i-chevron"/></svg></div>
+            <div class="sr"></div>
+            <div class="srow"><div class="iconbox"><svg class="ic"><use href="#i-volume"/></svg></div><div class="grow"><div class="t">语音朗读</div><div class="s">系统语音（离线）</div></div><svg class="ic s chev"><use href="#i-chevron"/></svg></div>
+          </div>
+          <div class="label">用量与数据</div>
+          <div class="card flat">
+            <div class="srow"><div class="iconbox"><svg class="ic"><use href="#i-psych"/></svg></div><div class="grow"><div class="t">全局记忆</div><div class="s">已保存 3 篇分析报告，出题时会自动参考</div></div><svg class="ic s chev"><use href="#i-chevron"/></svg></div>
+            <div class="sr"></div>
+            <div class="srow"><div class="iconbox"><svg class="ic"><use href="#i-data"/></svg></div><div class="grow"><div class="t">Token 用量</div><div class="s">看看用了多少 token</div></div><svg class="ic s chev"><use href="#i-chevron"/></svg></div>
+            <div class="sr"></div>
+            <div class="srow"><div class="iconbox"><svg class="ic"><use href="#i-swap"/></svg></div><div class="grow"><div class="t">导出 / 导入</div><div class="s">全部数据打包成 ZIP，换手机一键迁移</div></div><svg class="ic s chev"><use href="#i-chevron"/></svg></div>
+          </div>
+          <div class="label">学习</div>
+          <div class="card flat">
+            <div class="srow"><div class="iconbox"><svg class="ic"><use href="#i-event"/></svg></div><div class="grow"><div class="t">打卡记录</div><div class="s">连续天数与月历</div></div><svg class="ic s chev"><use href="#i-chevron"/></svg></div>
+          </div>
+          <div class="label">关于</div>
+          <div class="card" style="padding:11px 14px;">
+            <div class="semib" style="font-size:14px;">捣乱的工具箱</div>
+            <div class="sm muted" style="margin-top:2px;">版本 1.0.0 · 纯本地存储的学习工具箱</div>
+            <div class="sm faint" style="margin-top:3px;">听写 · 检验 · 背诵 · 自律 · 打卡 · AI 辅助</div>
+          </div>
+        </div>
+        <div class="nav">
+          <div class="item"><div class="pillwrap"><svg><use href="#i-home"/></svg></div><span>今日</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-book"/></svg></div><span>词库</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-quiz"/></svg></div><span>检验</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-timer"/></svg></div><span>自律</span></div>
+          <div class="item on"><div class="pillwrap"><svg><use href="#i-settings"/></svg></div><span>设置</span></div>
+        </div>
+      </div>
+      <div class="cap"><b>⑩ 设置</b><span>AI 配置摘要 · 全局记忆 · Token 用量 · 导出导入 · 打卡</span></div>
+    </div>
+
+    <!-- 11 AI 配置 -->
+    <div class="cell">
+      <div class="phone">
+        <div class="status"><span>9:41</span><svg width="46" height="12"><use href="#i-status"/></svg></div>
+        <div class="topbar">
+          <div class="iconbtn"><svg class="ic"><use href="#i-back"/></svg></div>
+          <div class="tcol"><h2>文本模型</h2><div class="sub">支持 OpenAI 兼容格式与阿里云百炼</div></div>
+        </div>
+        <div class="body" style="gap:10px;overflow:hidden;">
+          <div class="banner">用于 AI 出题、阅卷、分析报告和整理内容。AI 出题时会自动参考「全局记忆」里的历史报告。</div>
+          <div class="label">服务商（OpenAI 兼容接口，可自定义）</div>
+          <div class="chips">
+            <span class="chip">OpenAI</span><span class="chip">阿里云百炼</span><span class="chip on">DeepSeek</span><span class="chip">智谱 GLM</span><span class="chip">自定义</span>
+          </div>
+          <div class="field focus" style="margin-top:4px;"><div class="fl">接口地址 Base URL</div><div class="fv">https://api.deepseek.com/v1</div></div>
+          <div class="field"><div class="fl">API Key</div><div class="fv">sk-••••••••••••••••••••••••3f7a</div></div>
+          <div class="field"><div class="fl">模型名称</div><div class="fv">deepseek-chat</div></div>
+          <div class="banner">DeepSeek、智谱 GLM、通义千问（阿里云百炼）都提供 OpenAI 兼容接口，选预设会自动填好地址；也可以选「自定义」接任何兼容服务，包括本地部署的模型。</div>
+          <div class="spacer"></div>
+          <div class="btn"><svg class="ic"><use href="#i-check"/></svg>保存配置</div>
+        </div>
+      </div>
+      <div class="cap"><b>⑪ AI 配置（文本模型）</b><span>OpenAI / 百炼 / DeepSeek / GLM / 自定义</span></div>
+    </div>
+
+    <!-- 12 深色模式 -->
+    <div class="cell">
+      <div class="phone dark">
+        <div class="status"><span>9:41</span><svg width="46" height="12"><use href="#i-status"/></svg></div>
+        <div class="body">
+          <div class="row" style="padding: 4px 4px 2px;">
+            <div class="grow col">
+              <div class="sm faint semib">12 月 19 日 · 星期六</div>
+              <div style="font-size:24px;font-weight:600;margin-top:2px;">下午好</div>
+            </div>
+            <div class="row" style="background:var(--bg2);border-radius:999px;padding:8px 12px;gap:4px;">
+              <svg class="ic s" style="color:var(--accent);"><use href="#i-flame"/></svg>
+              <span class="semib" style="font-size:13px;">连续 3 天</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="row">
+              <div class="grow col">
+                <div class="h">今日已打卡</div>
+                <div class="sm muted" style="margin-top:2px;">听写 · 检验 · 背诵</div>
+              </div>
+              <svg class="ic" style="width:28px;height:28px;color:var(--accent);"><use href="#i-checkcircle"/></svg>
+            </div>
+          </div>
+          <div class="card accent-line click">
+            <div class="iconbox accent"><svg class="ic" style="width:22px;height:22px;"><use href="#i-repeat"/></svg></div>
+            <div class="grow col">
+              <div class="h">今日待复习</div>
+              <div class="sm muted" style="margin-top:2px;">艾宾浩斯提醒：有 7 个词条到期待复习</div>
+            </div>
+            <svg class="ic s" style="color:var(--text3);"><use href="#i-chevron"/></svg>
+          </div>
+          <div class="label" style="margin-top:2px;">快捷开始</div>
+          <div class="two">
+            <div class="qcard"><div class="iconbox sm" style="margin-bottom:8px;"><svg class="ic s"><use href="#i-camera"/></svg></div><div class="t">拍照建词库</div><div class="s">AI 整理成词库</div></div>
+            <div class="qcard"><div class="iconbox sm" style="margin-bottom:8px;"><svg class="ic s"><use href="#i-volume"/></svg></div><div class="t">开始听写</div><div class="s">语文 · 数学 · 英语</div></div>
+            <div class="qcard"><div class="iconbox sm" style="margin-bottom:8px;"><svg class="ic s"><use href="#i-quiz"/></svg></div><div class="t">AI 检验</div><div class="s">出题 + 分析报告</div></div>
+            <div class="qcard"><div class="iconbox sm" style="margin-bottom:8px;"><svg class="ic s"><use href="#i-timer"/></svg></div><div class="t">番茄专注</div><div class="s">自律 · 待办清单</div></div>
+          </div>
+          <div class="label" style="margin-top:2px;">最近的分析报告</div>
+          <div class="card" style="padding:14px 16px;">
+            <div class="semib" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">检验报告 · Unit 3 单词 · 12-19 10:24</div>
+            <div class="sm muted" style="margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">本次共 10 题，答对 8 题。看词选义和听音写词掌握得不错，主要失分在「看义写词」的拼写细节，下次会加强词尾拼写练习…</div>
+            <div class="sm faint" style="margin-top:6px;">今天 10:24</div>
+          </div>
+        </div>
+        <div class="nav">
+          <div class="item on"><div class="pillwrap"><svg><use href="#i-home"/></svg></div><span>今日</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-book"/></svg></div><span>词库</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-quiz"/></svg></div><span>检验</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-timer"/></svg></div><span>自律</span></div>
+          <div class="item"><div class="pillwrap"><svg><use href="#i-settings"/></svg></div><span>设置</span></div>
+        </div>
+      </div>
+      <div class="cap"><b>⑫ 深色模式（今日）</b><span>同一套结构自动切换深色主题</span></div>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    <div><b>设计要点</b>：纯白底 + 近黑文字 + 细描边卡片（1px #E5E5E5）+ 单一绿色强调色 #10A37F；圆角 12–16px；无渐变、无玻璃拟态、无紫色 AI 风；底部 5 个 Tab，选中态用浅灰胶囊。</div>
+    <div>捣乱的工具箱 · UI Preview v1.0.0</div>
+  </div>
+</div>
+
+</body>
+</html>
